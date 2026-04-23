@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mood Generator</title>
+    <link rel="stylesheet" href="../css/aistyles.css">
+</head>
+<body>
+
+<div class="card">
+    <h1>🎭 Mood Generator</h1>
+    <p class="subtitle">Pick a mood & get a riddle + joke</p>
+
+    <select id="mood">
+        <option value="funny">Funny</option>
+        <option value="dark">Dark</option>
+        <option value="wholesome">Wholesome</option>
+        <option value="random">Random</option>
+    </select>
+
+    <button onclick="generate()">Generate</button>
+
+    
+    <div id="riddle" class="output"></div>
+    <div id="joke" class="output"></div>
+
+    <p id="counter">Generated: 0</p>
+</div>
+
+<script>
+let count = 0;
+
+/* ADD THESE (this is what you're missing) */
+const riddles = {
+    funny: [
+        "Why did the math book look sad? Because it had too many problems.",
+        "What has hands but can't clap? A clock."
+    ],
+    dark: [
+        "The more you take, the more you leave behind. What am I? Footsteps.",
+        "I speak without a mouth and hear without ears. What am I? An echo."
+    ],
+    wholesome: [
+        "What gets bigger the more you give? Love.",
+        "What shines brighter than the sun? Kindness."
+    ],
+    random: [
+        "What has one eye but can’t see? A needle.",
+        "What has a neck but no head? A bottle."
+    ]
+};
+
+const jokes = {
+    funny: [
+        "Why don’t skeletons fight each other? They don’t have the guts.",
+        "I told my computer I needed a break… it said no problem—it froze."
+    ],
+    dark: [
+        "I have a joke about time travel… but you didn’t like it.",
+        "Why don’t graveyards ever get overcrowded? People are dying to get in."
+    ],
+    wholesome: [
+        "Why did the teddy bear say no to dessert? Because it was stuffed 🧸",
+        "What did one kind heart say to another? You complete me ❤️"
+    ],
+    random: [
+        "Why did the banana go to the doctor? It wasn’t peeling well.",
+        "Why can’t your nose be 12 inches long? Because then it’d be a foot."
+    ]
+};
+
+function generate() {
+    const mood = document.getElementById("mood").value;
+
+    const riddleList = riddles[mood];
+    const jokeList = jokes[mood];
+
+    const riddle = riddleList[Math.floor(Math.random() * riddleList.length)];
+    const joke = jokeList[Math.floor(Math.random() * jokeList.length)];
+
+    const riddleDiv = document.getElementById("riddle");
+    const jokeDiv = document.getElementById("joke");
+
+    riddleDiv.classList.remove("show");
+    jokeDiv.classList.remove("show");
+
+    setTimeout(() => {
+        riddleDiv.innerText = "🧠 " + riddle;
+        jokeDiv.innerText = "😂 " + joke;
+
+        riddleDiv.classList.add("show");
+        jokeDiv.classList.add("show");
+    }, 150);
+
+    count++;
+    document.getElementById("counter").innerText = "Generated: " + count;
+}
+</script>
+
+</body>
+</html>

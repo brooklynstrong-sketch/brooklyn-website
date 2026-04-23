@@ -1,0 +1,243 @@
+/* ===== GLOBAL ===== */
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    background-color: #121212; /* Spotify dark */
+    color: #e5e5e5;
+    scroll-behavior: smooth;
+}
+
+/* ===== HEADER ===== */
+.header {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #1f1f1f;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.header h1 {
+    color: #1db954; /* Spotify green */
+}
+
+.header p {
+    color: #b3b3b3;
+    margin-bottom: 15px;
+}
+
+/* ===== NAV BUTTONS ===== */
+.header a {
+    display: inline-block;
+    background-color: #1db954;
+    color: #121212;
+    text-decoration: none;
+    font-weight: bold;
+
+    padding: 10px 14px;
+    margin: 5px;
+    border-radius: 999px; /* pill shape */
+
+    transition: 0.2s ease;
+}
+
+.header a:hover {
+    background-color: #1ed760;
+    transform: scale(1.05);
+}
+
+.artist {
+    background-color: #181818;
+    margin: 40px auto;
+    padding: 25px;
+    width: 80%;
+    max-width: 800px;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+
+    border: 1px solid transparent;
+    transition: 0.2s ease;
+
+    overflow: hidden;
+}
+
+.artist h2 {
+    color: #1db954;
+    font-weight: 800;
+}
+
+.artist h3 {
+    color: #1db954;
+    font-weight: 600;
+}
+
+.artist:hover {
+    transform: translateY(-4px);
+    border: 1px solid #2a2a2a;
+    background-color: #202020;
+}
+
+.artist img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+}
+
+/* ===== OPTIONAL FOOTER STYLE ===== */
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+/* ===== SPOTIFY-STYLE GRID ===== */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+
+    width: 85%;
+    margin: 30px auto;
+
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+/* CARD STYLE */
+.grid-card {
+    background-color: #181818;
+    border-radius: 12px;
+    padding: 15px;
+
+    text-decoration: none;
+    color: #e5e5e5;
+
+    transition: 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+/* HOVER EFFECT */
+.grid-card:hover {
+    background-color: #282828;
+    transform: translateY(-5px);
+}
+
+/* IMAGE */
+.grid-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* TEXT */
+.grid-card h3 {
+    margin: 5px 0;
+    color: #1db954;
+}
+
+.grid-card p {
+    font-size: 0.9rem;
+    color: #b3b3b3;
+}
+
+/* ===== VIDEO SECTION ===== */
+.media-section {
+    width: 85%;
+    margin: 40px auto;
+    background-color: #181818;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    transition: 0.2s ease;
+}
+
+.media-section:hover {
+    transform: translateY(-4px);
+    background-color: #202020;
+}
+
+/* title */
+.media-section h2 {
+    color: #1db954;
+    margin-bottom: 5px;
+}
+
+/* subtitle */
+.media-section p {
+    color: #b3b3b3;
+    margin-bottom: 20px;
+}
+
+/* responsive video container */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding-bottom: 56.25%; /* 16:9 ratio */
+    height: 0;
+}
+
+/* iframe fills container */
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 12px;
+}
+
+.tableau-section {
+    width: 85%;
+    margin: 50px auto;
+    padding: 25px;
+    border-radius: 12px;
+
+    background-color: #181818;
+    text-align: center;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.tableau-section h2 {
+    color: #1db954;
+    margin-bottom: 8px;
+}
+
+.tableau-section p {
+    color: #b3b3b3;
+    margin-bottom: 20px;
+}
+
+/* ✅ KEY FIX: NORMAL TABLEAU SIZE */
+.tableau-frame {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+
+    /* IMPORTANT: let Tableau define height naturally */
+    aspect-ratio: 16 / 9;
+}
+
+/* iframe fills container */
+.tableau-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+.footer a {
+    color: #1db954;
+    text-decoration: none;
+    font-weight: bold;
+}
+.footer a:hover {
+    text-decoration: underline;
+}
